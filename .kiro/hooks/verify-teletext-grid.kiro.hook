@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Verify Teletext 40x24 Grid & TypeScript",
+  "description": "Runs TypeScript typecheck and Vitest suite whenever shared Teletext engine or magazine files are saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "shared/**/*.ts",
+      "web/**/*.ts",
+      "web/**/*.tsx",
+      "tests/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npx.cmd tsc --noEmit && npx.cmd vitest run"
+  }
+}
